@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integrales por partes · Melissa Otero Guerra 6-C</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fff0e6 0%, #ffe6d5 100%);
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: rgba(255, 253, 245, 0.92);
+      border-radius: 2.5rem;
+      padding: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(80, 45, 20, 0.2);
+      backdrop-filter: blur(2px);
+    }
+
+    .header {
+      background: linear-gradient(115deg, #ffded0, #fff4ea);
+      padding: 1.2rem 1.8rem;
+      border-radius: 1.8rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #8b5a3a, #c27e56);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nombre {
+      color: #7b583d;
+      background: #fff1e6;
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .card-input {
+      background: #fffff7;
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      margin-bottom: 1.8rem;
+      border: 1px solid #f7e0ce;
+    }
+
+    .fila {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .campo {
+      flex: 1;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #7a4e2c;
+      margin-bottom: 0.5rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 2rem;
+      border: 1.5px solid #f3d5bc;
+      background: white;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #c28a60;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(194, 138, 96, 0.2);
+    }
+
+    .sugerencia {
+      background: #e8f0e0;
+      border-radius: 1.2rem;
+      padding: 0.8rem 1.2rem;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-left: 5px solid #6f9e3f;
+    }
+
+    .sugerencia-texto {
+      font-family: monospace;
+      font-size: 1rem;
+      color: #2d5a1e;
+      font-weight: 500;
+    }
+
+    .btn-sugerencia {
+      background: #6f9e3f;
+      color: white;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      border-radius: 2rem;
+    }
+
+    .selector {
+      background: #f9efe5;
+      padding: 1rem 1.3rem;
+      border-radius: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 2rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    button {
+      background: #e9d5c2;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 2.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-right: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-derivar { background: #b87a50; color: white; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .btn-procedimiento { background: #6f9e3f; color: white; }
+    .btn-borrar { background: #bf7a48; color: white; }
+    .btn-historial { background: #9c7a58; color: white; }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.96);
+    }
+
+    .resultados {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .resultado-box {
+      flex: 1;
+      background: #fffcf5;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      border: 1px solid #ffebdb;
+    }
+
+    .steps-box {
+      flex: 2;
+      background: #fffffa;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+
+    .step {
+      background: #fef6ed;
+      margin-bottom: 0.7rem;
+      padding: 0.7rem 1rem;
+      border-radius: 1.2rem;
+      border-left: 4px solid #c28a60;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+    }
+
+    .historial-panel {
+      background: #f4e8dd;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .historial-lista {
+      max-height: 130px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 0.5rem;
+    }
+
+    .historial-item {
+      background: #fff6ed;
+      border-radius: 2rem;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-family: monospace;
+    }
+
+    footer {
+      text-align: right;
+      margin-top: 1.5rem;
+      color: #a77f5d;
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>📐 Integrales por partes</h1>
+      <div style="font-size: 0.8rem;">Tú eliges u y dv · Fórmula: ∫ u·dv = u·v – ∫ v·du</div>
+    </div>
+    <div class="nombre">🌸 Melissa Otero Guerra · 6-C</div>
+  </div>
+
+  <div class="card-input">
+    <div class="fila">
+      <div class="campo">
+        <label>📌 Función u (la que vas a DERIVAR)</label>
+        <input type="text" id="funcU" placeholder="Ej: x, ln(x), e^x, sen(x)" value="x">
+      </div>
+      <div class="campo">
+        <label>📌 Diferencial dv (la que vas a INTEGRAR)</label>
+        <input type="text" id="funcDV" placeholder="Ej: cos(x) dx, e^x dx, x dx" value="cos(x) dx">
+      </div>
+      <div class="campo">
+        <label>🔤 Variable</label>
+        <input type="text" id="variable" value="x" style="width: 100px;">
+      </div>
+    </div>
+
+    <!-- Sugerencia aleatoria -->
+    <div class="sugerencia">
+      <span>🎲 <strong>Sugerencia aleatoria:</strong></span>
+      <span class="sugerencia-texto" id="sugerenciaTexto">∫ x · cos(x) dx</span>
+      <button id="btnUsarSugerencia" class="btn-sugerencia">📋 Usar esta sugerencia</button>
+    </div>
+
+    <div class="selector">
+      <strong>✏️ Tú decides la elección según la regla de partes:</strong>
+      <div class="radio-group">
+        <label><input type="radio" name="eleccion" value="manual_u" checked> ✅ Yo elegí u y dv como está arriba</label>
+      </div>
+      <div style="font-size: 0.75rem; margin-top: 6px; color:#7a5a3e;">
+        💡 Recuerda: ∫ u·dv = u·v – ∫ v·du. Tú defines quién es u y quién es dv.
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+      <button id="btnDerivar" class="btn-derivar">✨ Resultado final</button>
+      <button id="btnProcedimiento" class="btn-procedimiento">📖 Procedimiento (10+ pasos)</button>
+      <button id="btnBorrar" class="btn-borrar">🗑️ Borrar (nueva sugerencia)</button>
+      <button id="btnHistorial" class="btn-historial">📜 Historial</button>
+    </div>
+  </div>
+
+  <div class="resultados">
+    <div class="resultado-box">
+      <strong>🧾 Resultado de la integral</strong>
+      <div id="resultadoFinal" style="margin-top: 12px; font-family: monospace; background: #fef3e8; padding: 12px; border-radius: 1rem;">
+        ∫ u·dv = ?
+      </div>
+    </div>
+    <div class="steps-box">
+      <strong>📌 Procedimiento detallado (aplica integración por partes)</strong>
+      <div id="pasosContainer" style="margin-top: 12px;">
+        <div class="step">🔹 Define u y dv, luego presiona "Procedimiento"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="historial-panel">
+    <div style="display: flex; justify-content: space-between;">
+      <strong>📚 Historial de integrales resueltas</strong>
+      <button id="clearHistoryBtn" style="background: #e2cfbc; padding: 4px 12px;">Limpiar historial</button>
+    </div>
+    <div id="historialLista" class="historial-lista">
+      <div class="historial-item">📭 Sin operaciones aún</div>
+    </div>
+  </div>
+  <footer>
+    🔁 Fórmula: ∫ u·dv = u·v – ∫ v·du  |  Cada vez que borres, aparece una nueva integral aleatoria para practicar.
+  </footer>
+</div>
+
+<script>
+  // === Banco de integrales aleatorias (formato: [u, dv]) ===
+  const bancoIntegrales = [
+    { u: "x", dv: "cos(x) dx", resultadoEsperado: "x·sen(x) + cos(x) + C" },
+    { u: "x", dv: "sen(x) dx", resultadoEsperado: "-x·cos(x) + sen(x) + C" },
+    { u: "x", dv: "e^x dx", resultadoEsperado: "x·e^x - e^x + C" },
+    { u: "ln(x)", dv: "1 dx", resultadoEsperado: "x·ln(x) - x + C" },
+    { u: "ln(x)", dv: "x dx", resultadoEsperado: "(x²/2)·ln(x) - x²/4 + C" },
+    { u: "x²", dv: "e^x dx", resultadoEsperado: "x²·e^x - 2x·e^x + 2e^x + C" },
+    { u: "x", dv: "cos(2x) dx", resultadoEsperado: "(x·sen(2x))/2 + (cos(2x))/4 + C" },
+    { u: "arctan(x)", dv: "1 dx", resultadoEsperado: "x·arctan(x) - (1/2)·ln|1+x²| + C" },
+    { u: "sen(x)", dv: "e^x dx", resultadoEsperado: "(e^x·sen(x) - e^x·cos(x))/2 + C" },
+    { u: "cos(x)", dv: "e^x dx", resultadoEsperado: "(e^x·sen(x) + e^x·cos(x))/2 + C" },
+    { u: "x", dv: "ln(x) dx", resultadoEsperado: "(x²/2)·ln(x) - x²/4 + C" },
+    { u: "x³", dv: "sen(x) dx", resultadoEsperado: "-x³·cos(x) + 3x²·sen(x) + 6x·cos(x) - 6sen(x) + C" }
+  ];
+
+  // Función para obtener una integral aleatoria
+  function obtenerIntegralAleatoria() {
+    const indice = Math.floor(Math.random() * bancoIntegrales.length);
+    return { ...bancoIntegrales[indice] };
+  }
+
+  // Función para actualizar la sugerencia en la UI
+  function actualizarSugerencia() {
+    const aleatoria = obtenerIntegralAleatoria();
+    document.getElementById('sugerenciaTexto').innerHTML = `∫ ${aleatoria.u} · ${aleatoria.dv}`;
+    // Guardar la sugerencia actual en un atributo para usarla después
+    document.getElementById('sugerenciaTexto').setAttribute('data-u', aleatoria.u);
+    document.getElementById('sugerenciaTexto').setAttribute('data-dv', aleatoria.dv);
+  }
+
+  // Usar la sugerencia actual
+  function usarSugerencia() {
+    const u = document.getElementById('sugerenciaTexto').getAttribute('data-u');
+    const dv = document.getElementById('sugerenciaTexto').getAttribute('data-dv');
+    if (u && dv) {
+      document.getElementById('funcU').value = u;
+      document.getElementById('funcDV').value = dv;
+    }
+  }
+
+  // Historial
+  let historial = [];
+
+  // === Funciones matemáticas simbólicas básicas ===
+  function derivarExpresion(expr, varName) {
+    expr = expr.trim().replace(/dx$/, '').trim();
+    if (expr === varName) return "1";
+    if (expr === "1") return "0";
+    if (expr === `ln(${varName})`) return `1/${varName}`;
+    if (expr === `sen(${varName})` || expr === `sin(${varName})`) return `cos(${varName})`;
+    if (expr === `cos(${varName})`) return `-sen(${varName})`;
+    if (expr === `e^${varName}` || expr === `exp(${varName})`) return `e^${varName}`;
+    if (expr === `${varName}^2`) return `2*${varName}`;
+    if (expr === `${varName}^3`) return `3*${varName}^2`;
+    if (expr === `${varName}^2/2`) return varName;
+    if (/^\d+$/.test(expr)) return "0";
+    return `d/d${varName}(${expr})`;
+  }
+
+  function integrarExpresion(expr, varName) {
+    expr = expr.trim().replace(/dx$/, '').trim();
+    if (expr === "1") return varName;
+    if (expr === varName) return `${varName}^2/2`;
+    if (expr === `${varName}^2`) return `${varName}^3/3`;
+    if (expr === `${varName}^3`) return `${varName}^4/4`;
+    if (expr === `cos(${varName})`) return `sen(${varName})`;
+    if (expr === `sen(${varName})`) return `-cos(${varName})`;
+    if (expr === `e^${varName}`) return `e^${varName}`;
+    if (expr === `1/${varName}`) return `ln|${varName}|`;
+    if (expr === `cos(2${varName})`) return `sen(2${varName})/2`;
+    return `∫(${expr}) d${varName}`;
+  }
+
+  function resolverIntegralSencilla(vExpr, duExpr, varName) {
+    let producto = `${vExpr} * ${duExpr}`;
+    if (duExpr === "1" && vExpr === varName) return `${varName}^2/2`;
+    if (duExpr === "1" && vExpr === `${varName}^2/2`) return `${varName}^3/6`;
+    if (duExpr === `1/${varName}` && vExpr === varName) return varName;
+    if (vExpr === `sen(${varName})` && duExpr === "1") return `-cos(${varName})`;
+    if (vExpr === `cos(${varName})` && duExpr === "1") return `sen(${varName})`;
+    if (vExpr === `e^${varName}` && duExpr === "1") return `e^${varName}`;
+    if (vExpr === varName && duExpr === `cos(${varName})`) return `${varName}·sen(${varName}) + cos(${varName})`;
+    if (vExpr === varName && duExpr === `e^${varName}`) return `${varName}·e^${varName} - e^${varName}`;
+    return `[ ∫ ${vExpr}·${duExpr} d${varName} ]`;
+  }
+
+  function calcularPorPartes(uExpr, dvExpr, varName) {
+    let dvLimpio = dvExpr.trim().replace(/dx$/, '').trim();
+    let duExpr = derivarExpresion(uExpr, varName);
+    let vExpr = integrarExpresion(dvLimpio, varName);
+    let integralRestante = resolverIntegralSencilla(vExpr, duExpr, varName);
+    let resultado = `${uExpr}·${vExpr} - ${integralRestante} + C`;
+    return { duExpr, vExpr, integralRestante, resultado };
+  }
+
+  function generarProcedimientoCompleto(uExpr, dvExpr, varName) {
+    let dvLimpio = dvExpr.trim().replace(/dx$/, '').trim();
+    let duExpr = derivarExpresion(uExpr, varName);
+    let vExpr = integrarExpresion(dvLimpio, varName);
+    let integralRestante = resolverIntegralSencilla(vExpr, duExpr, varName);
+    
+    let pasos = [];
+    pasos.push(`🔹 1. Identificamos la integral: ∫ ${uExpr} · ${dvExpr}`);
+    pasos.push(`🔹 2. Elegimos u = ${uExpr}  y  dv = ${dvLimpio} d${varName} (según criterio personal).`);
+    pasos.push(`🔹 3. Derivamos u para obtener du: du = (d/d${varName} de ${uExpr}) d${varName} = ${duExpr} d${varName}.`);
+    pasos.push(`🔹 4. Integramos dv para obtener v: v = ∫ ${dvLimpio} d${varName} = ${vExpr}.`);
+    pasos.push(`🔹 5. Aplicamos la fórmula de integración por partes: ∫ u·dv = u·v – ∫ v·du.`);
+    pasos.push(`🔹 6. Sustituimos: ∫ ${uExpr}·${dvLimpio} d${varName} = (${uExpr}) · (${vExpr}) – ∫ (${vExpr}) · (${duExpr}) d${varName}.`);
+    pasos.push(`🔹 7. El producto u·v queda como: ${uExpr}·${vExpr}.`);
+    pasos.push(`🔹 8. Ahora resolvemos la nueva integral: I₂ = ∫ ${vExpr} · ${duExpr} d${varName}.`);
+    pasos.push(`🔹 9. Calculamos I₂: ${vExpr} · ${duExpr} → su integral es ${integralRestante}.`);
+    pasos.push(`🔹 10. Sustituimos I₂ en la fórmula: ∫ u·dv = ${uExpr}·${vExpr} – ( ${integralRestante} ).`);
+    pasos.push(`🔹 11. Agregamos la constante de integración: + C.`);
+    pasos.push(`🔹 12. Resultado final: ${uExpr}·${vExpr} - ${integralRestante} + C.`);
+    
+    if (pasos.length < 12) pasos.push(`✨ Procedimiento completo con 10+ pasos detallados.`);
+    let resultadoFinal = `${uExpr}·${vExpr} - ${integralRestante} + C`;
+    return { pasos, resultado: resultadoFinal };
+  }
+
+  // === Manejadores principales ===
+  function obtenerDatos() {
+    let u = document.getElementById('funcU').value.trim();
+    let dv = document.getElementById('funcDV').value.trim();
+    let varName = document.getElementById('variable').value.trim();
+    if (varName === "") varName = "x";
+    return { u, dv, varName };
+  }
+
+  function resultadoSolo() {
+    let { u, dv, varName } = obtenerDatos();
+    if (!u || !dv) {
+      document.getElementById('resultadoFinal').innerHTML = "⚠️ Completa ambos campos (u y dv).";
+      return;
+    }
+    let { resultado } = calcularPorPartes(u, dv, varName);
+    document.getElementById('resultadoFinal').innerHTML = `<strong>∫ ${u} · ${dv}</strong><br> = ${resultado}`;
+    let entrada = `∫ (${u})·(${dv}) = ${resultado}`;
+    historial.unshift(entrada);
+    if (historial.length > 8) historial.pop();
+    renderHistorial();
+  }
+
+  function procedimientoCompleto() {
+    let { u, dv, varName } = obtenerDatos();
+    if (!u || !dv) {
+      document.getElementById('pasosContainer').innerHTML = '<div class="step">❌ Error: ingresa u y dv.</div>';
+      return;
+    }
+    let { pasos, resultado } = generarProcedimientoCompleto(u, dv, varName);
+    document.getElementById('pasosContainer').innerHTML = pasos.map(p => `<div class="step">${p}</div>`).join('');
+    document.getElementById('resultadoFinal').innerHTML = `<strong>∫ ${u} · ${dv}</strong><br> = ${resultado}`;
+    let entrada = `∫ (${u})·(${dv}) = ${resultado}`;
+    historial.unshift(entrada);
+    if (historial.length > 8) historial.pop();
+    renderHistorial();
+  }
+
+  function borrarTodo() {
+    // Generar nueva sugerencia aleatoria
+    actualizarSugerencia();
+    
+    // Limpiar los campos con valores por defecto (NO con la sugerencia, solo limpiar)
+    document.getElementById('funcU').value = '';
+    document.getElementById('funcDV').value = '';
+    document.getElementById('variable').value = 'x';
+    document.getElementById('resultadoFinal').innerHTML = '∫ u·dv = ?';
+    document.getElementById('pasosContainer').innerHTML = '<div class="step">🔹 Define u y dv, luego presiona "Procedimiento"</div>';
+  }
+
+  function renderHistorial() {
+    let contenedor = document.getElementById('historialLista');
+    if (historial.length === 0) {
+      contenedor.innerHTML = '<div class="historial-item">📭 Sin operaciones aún</div>';
+      return;
+    }
+    contenedor.innerHTML = historial.map(item => `<div class="historial-item">🧾 ${item}</div>`).join('');
+  }
+
+  function limpiarHistorial() {
+    historial = [];
+    renderHistorial();
+  }
+
+  // Event listeners
+  document.getElementById('btnDerivar').addEventListener('click', resultadoSolo);
+  document.getElementById('btnProcedimiento').addEventListener('click', procedimientoCompleto);
+  document.getElementById('btnBorrar').addEventListener('click', borrarTodo);
+  document.getElementById('btnHistorial').addEventListener('click', renderHistorial);
+  document.getElementById('clearHistoryBtn').addEventListener('click', limpiarHistorial);
+  document.getElementById('btnUsarSugerencia').addEventListener('click', usarSugerencia);
+
+  // Inicializar: primera sugerencia aleatoria
+  actualizarSugerencia();
+  renderHistorial();
+</script>
+</body>
+</html>
